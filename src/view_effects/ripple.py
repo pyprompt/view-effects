@@ -58,7 +58,7 @@ class Ripple(View):
             self.progress = 1.0
 
         if self._effect is not None:
-            self._effect.origin = None if at is None else Vector2(*at)
+            self._effect.origin = at if at is None or isinstance(at, Vector2) else Vector2(*at)
         self.progress = 0.0
         animate(finish, duration=duration)
 
