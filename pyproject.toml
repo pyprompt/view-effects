@@ -11,6 +11,6 @@ dependencies = []
 name = "View Effects"
 icon = "sparkles"
 color = "orange"
-requires-version = ">=2.5.1"
+requires-version = ">=2.5.0"
 # Metal shaders don't run on Apple Watch.
 platforms = ["iphone", "ipad", "mac", "vision", "clip"]
