@@ -1,12 +1,29 @@
-# view_effects
+# View Effects
 
-Reusable view effects for PyPrompt, drawn with Metal. `Wind` breaks its content into windblown particles, `Burn` burns it away behind a glowing ember rim, and `Ripple` sends a water ripple across it. Run the package to see all three in a gallery.
+Reusable view effects for PyPrompt, drawn with Metal. `Wind` breaks its content into windblown particles, `Burn` burns it away behind a glowing ember rim, and `Ripple` sends a water ripple across it.
 
-## Use it in another PyPrompt project
+Needs PyPrompt 2.5.1 or later.
 
-Add `"view_effects @ git+https://github.com/pyprompt/view_effects"` to your project's `dependencies` and import from `view_effects`. Or copy an effect's `.py` and `.metal` files into your project's Python package, keeping them next to each other, and import it from `<your_package>.<effect>`, such as `<your_package>.wind`.
+## Install
 
-Every effect wraps a view without changing its layout. On a runtime that cannot compile Metal shaders, such as the simulator, its `available` is `False` and the content stays visible without the effect.
+In your project, tap **Add Dependency** and choose **View Effects** under **PyPrompt**. Or add the line yourself to `pyproject.toml`:
+
+```toml
+[project]
+dependencies = [
+    "view_effects @ git+https://github.com/pyprompt/view_effects@v0.1.0",
+]
+```
+
+Then import from `view_effects`:
+
+```python
+from view_effects import Burn, Ripple, Wind
+```
+
+Or copy an effect's `.py` and `.metal` files into your project's Python package, keeping them next to each other, and import it from `<your_package>.<effect>`, such as `<your_package>.wind`.
+
+Every effect wraps a view without changing its layout.
 
 ## Wind
 
@@ -20,7 +37,7 @@ Window(VStack(stage, Button('Release wind', action=wind.disintegrate),
               Button('Reset', action=wind.reset))).show()
 ```
 
-- Call `wind.disintegrate(duration=2.0)` to animate from the current state to fully dispersed. Call `wind.reset()` before replaying a completed effect.
+- Call `wind.disintegrate(duration=3.2)` to animate from the current state to fully dispersed. Call `wind.reset()` before replaying a completed effect.
 - Set `wind.progress` directly to scrub: `0.0` is intact and `1.0` is fully transparent. You can also pass an initial `progress` when creating the view.
 - Keep the background outside `Wind` to leave it untouched. Give the wrapped content transparent space above and to its right, using padding or a larger stage as in the example, so the particles have room to travel.
 
@@ -37,7 +54,7 @@ Window(VStack(stage, Button('Light it', action=burn.burn),
               Button('Reset', action=burn.reset))).show()
 ```
 
-- Call `burn.burn(duration=2.0)` to animate from the current state to burned away. Call `burn.reset()` before replaying a completed effect.
+- Call `burn.burn(duration=2.6)` to animate from the current state to burned away. Call `burn.reset()` before replaying a completed effect.
 - Set `burn.progress` directly to scrub: `0.0` is intact and `1.0` is burned away. You can also pass an initial `progress` when creating the view.
 - The fire starts at the bottom edge and climbs, leaning right, along a ragged front that chars and scorches the content just ahead of it. Only opaque content burns, so wrap an opaque card, as in the example, for the full charred edge; what is behind `Burn` shows through the ash.
 
@@ -56,3 +73,19 @@ Window(VStack(ripple.on_tap(lambda point: ripple.ripple(at=point)),
 - Call `ripple.ripple(at=point, duration=1.8)` to animate a new ripple from `point`, in points from the view's top left; without `at`, it starts at the centre. Call it again at any time, even while one is spreading.
 - Set `ripple.progress` directly to scrub: `0.0` is before the ripple and `1.0` is after it has settled, both undistorted. `ripple.reset()` removes it immediately.
 - Pass `amplitude` when creating the view to change how far, in points, the strongest wave moves the content (8 by default). Content near the edges stretches rather than showing what's behind it.
+
+## Where it doesn't run
+
+The effects need Metal shaders, which PyPrompt can't compile in the simulator or on Apple Watch. There, an effect's `available` is `False` and its content shows plain, without the effect, so the same code runs everywhere.
+
+## Gallery
+
+`src/view_effects/__main__.py` shows all three, each with a slider to scrub it. On Home, tap **Clone** under Projects, give `https://github.com/pyprompt/view_effects`, and tap **Run** in the project.
+
+## Assistant skill
+
+The package ships the skill `effects` in `.agents/skills`. Once View Effects is a dependency, PyPrompt's assistant offers it as `/view-effects:effects` and reads it when you ask for one of these effects.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
