@@ -1,10 +1,16 @@
 [project]
 name = "view_effects"
 version = "0.1.0"
-description = ""
+description = "Metal view effects for PyPrompt: Wind, Burn and Ripple, wrapped around any view."
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.15"
 dependencies = []
 
 [tool.pyprompt]
-requires-version = ">=2.4.0"
+name = "View Effects"
+icon = "sparkles"
+color = "orange"
+requires-version = ">=2.5.1"
+# Metal shaders don't run on Apple Watch.
+platforms = ["iphone", "ipad", "mac", "vision", "clip"]
