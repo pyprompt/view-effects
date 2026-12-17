@@ -2,7 +2,7 @@
 
 Reusable view effects for PyPrompt, drawn with Metal. `Wind` breaks its content into windblown particles, `Burn` burns it away behind a glowing ember rim, and `Ripple` sends a water ripple across it.
 
-Needs PyPrompt 2.5.1 or later.
+Needs PyPrompt 2.5.0 or later.
 
 ## Install
 
